@@ -1,0 +1,6 @@
+/groupie-tracker
+/groupie-tracker.exe
+*.test
+coverage.out
+.env
+.DS_Store

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Artists - Groupie Tracker</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body id="top">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <header class="site-header">
+            <div class="header-content">
+                <a class="site-name" href="/">Groupie Tracker</a>
+                <nav aria-label="Main navigation">
+                    <a href="#artists">Browse artists</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+            <div class="page-heading">
+                <div>
+                    <h1>Artists</h1>
+                    <p>Explore the members, music, and concerts.</p>
+                </div>
+                <p class="artist-count">Artists listed: {{len .}}</p>
+            </div>
+            <div class="artist-list" id="artists">
+                {{range .}}
+                <article class="artist-card" id="artist-{{.ID}}">
+                    <a class="card-link" href="/artist?id={{.ID}}" aria-label="View details for {{.Name}}">
+                        <img src="{{.Image}}" alt="{{.Name}}" width="240" height="240" loading="lazy">
+                        <div class="card-information">
+                            <h2>{{.Name}}</h2>
+                            <dl class="card-facts">
+                                <dt>Started</dt>
+                                <dd>{{.CreationDate}}</dd>
+                                <dt>First album</dt>
+                                <dd>{{.FirstAlbum}}</dd>
+                            </dl>
+                            <span class="card-action">View details</span>
+                        </div>
+                    </a>
+                </article>
+                {{else}}
+                <p class="empty-state">No artists are available. Please try again later.</p>
+                {{end}}
+            </div>
+        </main>
+        <footer>
+            <p>Groupie Tracker</p>
+            <a href="#top">Back to top</a>
+        </footer>
+    </body>
+</html>

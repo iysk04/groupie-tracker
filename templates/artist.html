@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{.Artist.Name}} - Groupie Tracker</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body id="top">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <header class="site-header">
+            <div class="header-content">
+                <a class="site-name" href="/">Groupie Tracker</a>
+                <nav aria-label="Main navigation">
+                    <a href="/">All artists</a>
+                    <a href="#concerts">Concerts</a>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" tabindex="-1">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="/#artist-{{.Artist.ID}}">Back to artist list</a>
+                <span aria-current="page">{{.Artist.Name}}</span>
+            </nav>
+            <div class="detail-layout">
+                <section class="artist-profile" aria-labelledby="artist-name">
+                    <img class="artist-image" src="{{.Artist.Image}}" alt="{{.Artist.Name}}" width="240" height="240">
+                    <div class="profile-information">
+                        <h1 id="artist-name">{{.Artist.Name}}</h1>
+                        <dl class="artist-facts">
+                            <div>
+                                <dt>Started</dt>
+                                <dd>{{.Artist.CreationDate}}</dd>
+                            </div>
+                            <div>
+                                <dt>First album</dt>
+                                <dd>{{.Artist.FirstAlbum}}</dd>
+                            </div>
+                        </dl>
+
+                        <h2>Members</h2>
+                        <ul class="member-list">
+                            {{range .Artist.Members}}
+                            <li>{{.}}</li>
+                            {{else}}
+                            <li>No members are listed.</li>
+                            {{end}}
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="concert-content">
+                    <section class="concert-schedule" id="concerts" aria-labelledby="schedule-title">
+                        <div class="section-heading">
+                            <h2 id="schedule-title">Concert schedule</h2>
+                            <p>{{len .Locations.Locations}} locations &middot; {{len .Dates.Dates}} dates</p>
+                        </div>
+                        <table>
+                            <caption class="visually-hidden">Concert locations and dates for {{.Artist.Name}}</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Location</th>
+                                    <th scope="col">Dates</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{range $location, $dates := .Relation.DatesLocations}}
+                                <tr>
+                                    <td>{{$location}}</td>
+                                    <td>
+                                        <ul>
+                                            {{range $dates}}
+                                            <li>{{.}}</li>
+                                            {{else}}
+                                            <li>No dates are listed.</li>
+                                            {{end}}
+                                        </ul>
+                                    </td>
+                                </tr>
+                                {{else}}
+                                <tr>
+                                    <td colspan="2">No concerts are listed.</td>
+                                </tr>
+                                {{end}}
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <details class="concert-extras">
+                        <summary>All locations and dates</summary>
+                        <div class="extra-lists">
+                            <section aria-labelledby="locations-title">
+                                <h3 id="locations-title">Concert locations</h3>
+                                <ul class="location-list">
+                                    {{range .Locations.Locations}}
+                                    <li>{{.}}</li>
+                                    {{else}}
+                                    <li>No concert locations are listed.</li>
+                                    {{end}}
+                                </ul>
+                            </section>
+                            <section aria-labelledby="dates-title">
+                                <h3 id="dates-title">Concert dates</h3>
+                                <ul class="date-list">
+                                    {{range .Dates.Dates}}
+                                    <li>{{.}}</li>
+                                    {{else}}
+                                    <li>No concert dates are listed.</li>
+                                    {{end}}
+                                </ul>
+                            </section>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>Groupie Tracker</p>
+            <a href="#top">Back to top</a>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Error {{.StatusCode}} - Groupie Tracker</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body id="top">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <header class="site-header">
+            <div class="header-content">
+                <a class="site-name" href="/">Groupie Tracker</a>
+                <nav aria-label="Main navigation">
+                    <a href="/">All artists</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="error-page" id="main-content" tabindex="-1">
+            <h1>{{.StatusCode}}</h1>
+            <p>{{.Message}}</p>
+            <a class="button" href="/">Back to artists</a>
+        </main>
+        <footer>
+            <p>Groupie Tracker</p>
+            <a href="/">Browse artists</a>
+        </footer>
+    </body>
+</html>
